@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agenda de Serviços</title>
+  <meta name="description" content="Agenda pessoal de serviços, despesas e extras. Funciona offline. Os seus dados ficam no dispositivo.">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Agenda">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/views.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('agenda-theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch (error) { /* preferências indisponíveis */ }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+  <div class="app">
+    <header class="appbar">
+      <div class="appbar__brand">
+        <h1 class="appbar__title" id="view-title">Agenda</h1>
+      </div>
+      <div class="appbar__actions" id="appbar-actions"></div>
+    </header>
+
+    <main id="main" tabindex="-1" class="main" aria-live="polite"></main>
+
+    <nav class="tabbar" aria-label="Navegação principal">
+      <button class="tab" type="button" data-view="agenda" aria-current="page">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        <span>Agenda</span>
+      </button>
+      <button class="tab" type="button" data-view="acumulado">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Acumulado</span>
+      </button>
+      <button class="tab" type="button" data-view="relatorios">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg>
+        <span>Relatórios</span>
+      </button>
+      <button class="tab" type="button" data-view="definicoes">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h16M14 5v4M8 10v4M16 15v4"/></svg>
+        <span>Definições</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="update-banner" class="update-banner" hidden>
+    <span>Existe uma nova versão disponível.</span>
+    <button type="button" class="btn btn--small btn--primary" id="update-btn">Atualizar</button>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif">Esta aplicação necessita de JavaScript ativado.</p>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
